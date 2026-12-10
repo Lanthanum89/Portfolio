@@ -75,10 +75,10 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'SoundTracks (Spotify Stats App)',
+    name: 'SoundTracks',
     slug: 'spotify-stats-app',
     description:
-      'Spotify Wrapped only happens once a year. I wanted my listening data all year round. A fully static, responsive web app with top tracks, artists, a deep analysis tab — genre and popularity breakdowns, quadrant scatter charts, and more — plus a global search across your library and Spotify\'s own catalogue, all installable on your phone, no backend required.',
+      'My own listening, whenever I want it rather than once a year. A fully static, responsive web app showing my top tracks, top artists, recently played and what\'s playing now, plus search across my library and the full catalogue, installable on a phone with no backend. A personal, single-user project built on the Spotify Web API.',
     url: 'https://github.com/Lanthanum89/spotify-stats-app',
     languages: ['JavaScript', 'CSS', 'HTML'],
     tools: ['Spotify API', 'PWA', 'OAuth PKCE', 'SVG'],
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     pushedAt: '2026-07-26T18:51:29Z',
     featured: true,
     story: {
-      problem: 'Spotify Wrapped only happens once a year, and I wanted to see my stats whenever I felt like it.',
+      problem: 'I wanted to see my own listening stats whenever I felt like it, not once a year.',
       attempts: [
         'Started as a script that just pulled top tracks.',
         'Grew into a full locally hosted web app with genre distributions and recent history, once top tracks alone wasn\'t enough.',
@@ -99,7 +99,7 @@ export const projects: Project[] = [
       ],
       challenge: 'Working within Spotify\'s API and auth flow without a server to hold a Client Secret, once I decided to actually host it instead of keeping it local-only. Later, being honest in the UI about which stats update with the range selector (genuinely computed by Spotify) versus which are always just the last 50 streams (Spotify\'s hard cap on play history) — the two were easy to conflate at a glance. More recently, keeping the header\'s quick-results dropdown and the full Search tab\'s own search state independent, so typing in one didn\'t stomp on the other, while still sharing the same result-rendering logic between them.',
       tradeoffs: 'Chose to migrate from a server-held Client Secret to browser-side PKCE auth, trading a small Express backend for something deployable anywhere static files are served, GitHub Pages included. Also reverted the ambient artwork backdrop behind the now-playing hero once it shipped — the extra visual texture wasn\'t worth trading against the app\'s plain, readable stats-first look.',
-      next: 'Track changes in top tracks and artists over time, instead of only ever showing a live snapshot.',
+      next: 'Bring it in line with Spotify\'s updated developer terms (January 2027): trim the analysis tab back to what Spotify itself reports, and keep it a personal, single-user app with its own app registration.',
       hindsight: 'I did eventually split the OAuth handling into its own module — should have done that from the very first version instead of untangling it from the rest of the app later. The header search also went through three shapes (plain box, jump-to-tab, live dropdown) before landing — I\'d have prototyped the dropdown behaviour first instead of shipping the simpler jump-to-tab version on the way there.',
     },
   },
