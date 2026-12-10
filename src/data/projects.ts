@@ -622,10 +622,10 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'Spotify Stats (Desktop)',
+    name: 'SoundTracks Desktop',
     slug: 'spotify-stats',
     description:
-      'The desktop version of the idea, before SoundTracks became the web app I actually use. A Python GUI showing top artists, tracks, and genres over different time periods.',
+      'The desktop version of the idea, before SoundTracks became the web app I actually use. A personal Python GUI showing my top artists, tracks, and genres over different time periods.',
     url: 'https://github.com/Lanthanum89/spotify-stats',
     languages: ['Python', 'PowerShell', 'Batchfile'],
     tools: ['Spotify API', 'Tkinter'],
