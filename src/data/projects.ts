@@ -195,7 +195,7 @@ export const projects: Project[] = [
     name: 'Football Chess',
     slug: 'football-chess',
     description:
-      'A football-themed edition of Squishy Chess, for little champions. Real chess rules with computer difficulty levels, friend mode, undo, promotion, saved games and offline support. Blue moves first, orange second. Currently in development.',
+      'A football-themed edition of Squishy Chess, for little champions. Real chess rules with computer difficulty levels, friend mode, undo, promotion, saved games and offline support. Blue moves first, orange second.',
     url: 'https://github.com/Lanthanum89/football-chess',
     languages: ['TypeScript'],
     tools: ['PWA', 'React', 'Vite', 'Game Design'],
@@ -212,7 +212,6 @@ export const projects: Project[] = [
       ],
       challenge: 'Making the cutouts: they were produced with image editing, so tiny details can differ from the original Canva exports.',
       tradeoffs: 'Chose to restyle the existing game instead of building a new one, trading a bigger redesign for a version that plays exactly like the original.',
-      next: 'Still in development.',
     },
   },
   {
