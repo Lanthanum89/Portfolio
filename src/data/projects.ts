@@ -36,7 +36,7 @@ export const projects: Project[] = [
     slug: 'arsenal-2025-26-analysis',
     description:
       'How Arsenal won the 2025/26 Premier League, how much of it was luck, and a live forecast of 2026/27. Elo ratings, 20,000 simulated seasons, permutation tests and a match model scored against the bookmakers, written up as a site, an 18-page report and a tracker refreshed twice a week.',
-    url: 'https://github.com/Lanthanum89/arsenal-2025-26-analysis',
+    url: 'https://lanthanum89.github.io/arsenal-2025-26-analysis/',
     languages: ['Jupyter Notebook', 'Python', 'Astro'],
     tools: ['pandas', 'NumPy', 'scikit-learn', 'SciPy', 'matplotlib', 'pytest', 'PWA', 'GitHub Actions'],
     categories: ['Sport', 'Data & ML'],
