@@ -176,7 +176,7 @@ export const projects: Project[] = [
     name: 'Squishy Chess',
     slug: 'squishy-chess',
     description:
-      'Chess, minus the intimidation. Pastel chess with squishy, blobby characters instead of pieces, built as a tablet-first PWA that\'s best in landscape. A football-themed edition, Football Chess, is in development.',
+      'Chess, minus the intimidation. Pastel chess with squishy, blobby characters instead of pieces, built as a tablet-first PWA that\'s best in landscape. A football-themed edition, Football Chess, is also on here.',
     url: 'https://github.com/Lanthanum89/squishy-chess',
     languages: ['TypeScript'],
     tools: ['PWA', 'Game Design'],
@@ -188,7 +188,6 @@ export const projects: Project[] = [
         'Swapped the pieces for squishy, blobby characters in a pastel palette, so the board feels friendly instead of formal.',
         'Built it as a tablet-first PWA, designed for landscape.',
       ],
-      next: 'Football Chess, a football-themed edition of the same game, is in development.',
     },
   },
   {
