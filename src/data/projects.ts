@@ -28,8 +28,9 @@ export interface Project {
   };
 }
 
-// Featured projects mirror the pinned repos on github.com/Lanthanum89, in the same order.
-// Everything else is sourced from the same account.
+// Featured: a curated six, one strong project per area (data, web apps, games, algorithms,
+// desktop tooling, cross-platform), in the order they appear here.
+// Everything is sourced from github.com/Lanthanum89.
 export const projects: Project[] = [
   {
     name: 'Built from the Back: Arsenal 2025/26',
@@ -75,7 +76,6 @@ export const projects: Project[] = [
     tools: ['Machine Learning', 'Gaming Analytics', 'pandas', 'scikit-learn', 'matplotlib', 'seaborn'],
     categories: ['Data & ML'],
     pushedAt: '2026-07-09T02:00:13Z',
-    featured: true,
     story: {
       problem: 'Wanted to practice real player-segmentation techniques without access to an actual studio\'s live data.',
       attempts: [
@@ -98,7 +98,6 @@ export const projects: Project[] = [
     tools: ['Spotify API', 'PWA', 'OAuth PKCE', 'SVG'],
     categories: ['Tools & Apps'],
     pushedAt: '2026-07-26T18:51:29Z',
-    featured: true,
     story: {
       problem: 'I wanted to see my own listening stats whenever I felt like it, not once a year.',
       attempts: [
@@ -200,6 +199,7 @@ export const projects: Project[] = [
     tools: ['PWA', 'React', 'Vite', 'Game Design'],
     categories: ['Games', 'Sport'],
     pushedAt: '2026-10-13T11:25:28Z',
+    featured: true,
     story: {
       problem: 'Squishy Chess made chess friendlier for little players. I wanted a version for the football-mad ones, without changing the actual chess.',
       attempts: [
@@ -223,7 +223,6 @@ export const projects: Project[] = [
     tools: ['PWA', 'Fitness Tracker', 'localStorage', 'SVG'],
     categories: ['Tools & Apps'],
     pushedAt: '2026-07-09T02:01:13Z',
-    featured: true,
     story: {
       problem: 'A friend wanted to see her swim distance add up to something real, not just a number in a spreadsheet.',
       attempts: [
@@ -246,7 +245,6 @@ export const projects: Project[] = [
     tools: ['tkinter', 'PWA', 'London Underground', 'Vite', 'BFS Pathfinding'],
     categories: ['Tools & Apps'],
     pushedAt: '2026-07-09T02:01:17Z',
-    featured: true,
     story: {
       problem: 'Wanted a route planner that didn\'t need a live API call for something as static as the tube map.',
       attempts: [
@@ -797,6 +795,7 @@ export const projects: Project[] = [
     tools: ['Cross-platform'],
     categories: ['Tools & Apps'],
     pushedAt: '2026-07-09T01:58:29Z',
+    featured: true,
     spotlight: true,
     story: {
       problem: 'A normal clock felt like a boring project. A clock you have to decode felt more interesting.',
@@ -913,6 +912,7 @@ export const projects: Project[] = [
     tools: ['PWA', 'Shiki', 'React', 'Vite'],
     categories: ['Tools & Apps'],
     pushedAt: '2026-09-16T10:26:39+01:00',
+    featured: true,
     story: {
       problem: 'Wanted an algorithm visualiser where the source panel couldn\'t silently drift out of sync with the animation the moment the code changed.',
       attempts: [
@@ -955,7 +955,7 @@ export const projects: Project[] = [
     slug: 'penalty-star',
     description:
       'A penalty game for young children. A target sweeps across the goal: tap to shoot where it is, and corners are harder to save. Tested and deployed to the web as a PWA on every push, with an Android build on demand.',
-    url: 'https://github.com/Lanthanum89/penalty-star',
+    url: 'https://lanthanum89.github.io/penalty-star/',
     languages: ['GDScript'],
     tools: ['Godot', 'PWA', 'Android', 'GitHub Actions', 'Game Design'],
     categories: ['Games', 'Sport'],
