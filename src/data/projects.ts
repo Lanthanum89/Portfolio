@@ -28,8 +28,8 @@ export interface Project {
   };
 }
 
-// Featured: a curated six, the most substantial project in each area (data, web apps, games,
-// algorithms, desktop tooling), in the order they appear here.
+// Featured: a curated six, one strong project per area (data, web apps, games, algorithms,
+// desktop tooling, cross-platform), in the order they appear here.
 // Everything is sourced from github.com/Lanthanum89.
 export const projects: Project[] = [
   {
@@ -98,7 +98,6 @@ export const projects: Project[] = [
     tools: ['Spotify API', 'PWA', 'OAuth PKCE', 'SVG'],
     categories: ['Tools & Apps'],
     pushedAt: '2026-07-26T18:51:29Z',
-    featured: true,
     story: {
       problem: 'I wanted to see my own listening stats whenever I felt like it, not once a year.',
       attempts: [
@@ -796,6 +795,7 @@ export const projects: Project[] = [
     tools: ['Cross-platform'],
     categories: ['Tools & Apps'],
     pushedAt: '2026-07-09T01:58:29Z',
+    featured: true,
     spotlight: true,
     story: {
       problem: 'A normal clock felt like a boring project. A clock you have to decode felt more interesting.',
@@ -937,6 +937,19 @@ export const projects: Project[] = [
     categories: ['Games'],
     pushedAt: '2026-12-14T19:07:10Z',
     inDevelopment: true,
+    story: {
+      problem: 'A narrative game where every choice is an editorial one: three faxes a night, room for two stories on a single teletext page, and the people behind them remember how you treated them.',
+      attempts: [
+        'Started with a one-week spike: one hard-coded page to test drawing with a finger, S Pen and mouse, and a test phone call using Dialogue Manager.',
+        'Built two playable nights: pick two of three faxes, choose a plain or kind wording, add a picture, send the page to air and read the morning after. On night 2 the same three people respond to what you did.',
+        'Replaced a 0 to 5 warmth score with three standings per person (close, civil, quiet), the only thing a later night needs to know about the nights before it.',
+        'Wrote a headless story test that plays every choice on nights 1 and 2, 2,352 mornings, and checks each one reads in full and every story fits on the page.',
+        'Switched to the Bedstead teletext font, and moved the nights to real 1994 dates after spotting that SAT 12 DEC was actually a Monday.',
+      ],
+      challenge: 'Keeping a branching story honest. Every combination of stories, wordings and pictures has to produce a morning that reads in full and fits the page\'s short lines, so the test plays all of them rather than a sample.',
+      tradeoffs: 'Chose three coarse standings over a numeric warmth score, trading nuance for state small enough that each night can be written and tested on its own.',
+      next: 'Nights 3 to 7, already written up as a storyline, then real writing in place of the placeholder text and a web build for itch.io.',
+    },
   },
   {
     name: 'Cozy Diorama',
@@ -949,6 +962,18 @@ export const projects: Project[] = [
     categories: ['Games'],
     pushedAt: '2026-12-14T19:07:12Z',
     inDevelopment: true,
+    story: {
+      problem: 'Most games ask you to win something. This one is just for pottering: nothing to complete, nothing to lose, and a whole island to decorate however you like.',
+      attempts: [
+        'Started as a small diorama maker in Godot, then added an Android export with tap-to-place and pinch zoom.',
+        'Restyled it as anime geek-girl pixel art with a pixelate shader, building every decoration and every sound in code rather than from asset files.',
+        'Added a 32 x 32 drawing tool so players can make their own decorations, plus full keyboard and touch controls.',
+        'Fixed drag-erase taking two layers at once from a small wobble inside one cell: mouse and touch drags now act once per cell entered.',
+      ],
+      challenge: 'Making one game work with a mouse, a keyboard and a tablet. Right-drag and Q / E have no touch equivalent, so the Android build swaps in swipe-to-turn, a two-finger twist and on-screen Eraser and Turn buttons.',
+      tradeoffs: 'Chose to generate all the art and sound in code over drawing assets, trading some visual detail for a game where a new decoration is a few lines in one file.',
+      next: 'A web build for itch.io, which means moving to Godot\'s Compatibility renderer and offering photos and drawings as downloads, since browser storage hides them from players.',
+    },
   },
   {
     name: 'Penalty Star',
@@ -961,6 +986,18 @@ export const projects: Project[] = [
     categories: ['Games', 'Sport'],
     pushedAt: '2026-12-14T19:00:46Z',
     inDevelopment: true,
+    story: {
+      problem: 'A penalty game young children can actually play: one tap to shoot, no fiddly aiming, and corners harder to save than the middle.',
+      attempts: [
+        'Started as a simple penalty shoot-out PWA.',
+        'Rebuilt it in 3D with Babylon.js, then added a moving aim target and saves that depend on where the shot goes.',
+        'Rebuilt it again as a Godot 4.7 project, with a GitHub Actions workflow that runs the tests and deploys the web build to GitHub Pages on every push.',
+        'Added mascot characters from my T1D Football Academy project and a more realistic stadium.',
+        'Spotted that after each goal or save the hint stayed blank until the next tap, so a young player could sit waiting. It now says "Tap for the next shot!", and the self-test checks it.',
+      ],
+      challenge: 'Keeping it readable for very young players on any screen: the ball and hint have to stay visible on squarer tablet screens, and there should never be a moment where nothing says what to do next.',
+      tradeoffs: 'Build the Android APK only when asked rather than on every push, keeping CI quick. A debug keystore stays in the repo so new APKs install over old ones, with a separate private key needed before any store release.',
+    },
   },
 ];
 
