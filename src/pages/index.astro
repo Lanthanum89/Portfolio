@@ -4,9 +4,12 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects, categoryOrder } from '../data/projects';
-const featured = projects.filter((project) => project.featured);
+const featured = projects.filter((project) => project.featured && !project.inDevelopment);
+const inDevelopment = projects
+  .filter((project) => project.inDevelopment)
+  .sort((a, b) => new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime());
 const more = projects
-  .filter((project) => !project.featured)
+  .filter((project) => !project.featured && !project.inDevelopment)
   .sort((a, b) => {
     if (Boolean(a.spotlight) !== Boolean(b.spotlight)) return a.spotlight ? -1 : 1;
     return new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime();
@@ -30,6 +33,7 @@ const slugifyCategory = (category: string): string =>
 const outlineLinks = [
   { href: '#about', label: 'about' },
   { href: '#projects', label: 'featured projects' },
+  { href: '#in-development', label: 'in development' },
   { href: '#all-projects', label: 'browse by tool' },
   { href: '#contact', label: 'contact' },
 ];
@@ -164,6 +168,18 @@ const outlineLinks = [
       <div class="grid">
         {featured.map((project) => (
           <ProjectCard project={project} />
+        ))}
+      </div>
+    </section>
+
+    <section id="in-development" class="wrapper section" data-reveal>
+      <p class="eyebrow mono">in development</p>
+      <h2>In development</h2>
+      <p class="section__hint">Work in progress, mostly games I'm building in Godot. Playable, unfinished, changing weekly.</p>
+
+      <div class="grid">
+        {inDevelopment.map((project) => (
+          <ProjectCard project={project} filterable={false} />
         ))}
       </div>
     </section>

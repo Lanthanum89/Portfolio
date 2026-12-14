@@ -54,6 +54,7 @@ const Tag = filterable ? 'button' : 'span';
     <div class="card__meta">
       <div class="card__meta-row">
         {project.featured && <span class="badge badge--pinned mono">★ pinned</span>}
+        {project.inDevelopment && <span class="badge badge--wip mono">in development</span>}
         {project.languages.map((language, index) => (
           <Tag
             type={filterable ? 'button' : undefined}
@@ -277,6 +278,12 @@ const Tag = filterable ? 'button' : 'span';
     color: var(--color-pink);
     border-color: var(--color-pink);
     background: color-mix(in srgb, var(--color-pink) 12%, transparent);
+  }
+
+  .badge--wip {
+    color: var(--color-string);
+    background: color-mix(in srgb, var(--color-string) 12%, transparent);
+    border-color: var(--color-string);
   }
 
   .badge--pinned {

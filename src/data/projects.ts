@@ -13,6 +13,8 @@ export interface Project {
   /** ISO timestamp of the repo's last push, used to sort the "all projects" list. */
   pushedAt: string;
   featured?: boolean;
+  /** Work in progress: shown in its own "In development" section instead of the main lists. */
+  inDevelopment?: boolean;
   /** Always sorts first within its category, ahead of more recently pushed projects. */
   spotlight?: boolean;
   /** Optional narrative shown behind a "the story" disclosure on the card. DRAFT copy, not yet fact-checked. */
@@ -29,6 +31,18 @@ export interface Project {
 // Featured projects mirror the pinned repos on github.com/Lanthanum89, in the same order.
 // Everything else is sourced from the same account.
 export const projects: Project[] = [
+  {
+    name: 'Built from the Back: Arsenal 2025/26',
+    slug: 'arsenal-2025-26-analysis',
+    description:
+      'How Arsenal won the 2025/26 Premier League, how much of it was luck, and a live forecast of 2026/27. Elo ratings, 20,000 simulated seasons, permutation tests and a match model scored against the bookmakers, written up as a site, an 18-page report and a tracker refreshed twice a week.',
+    url: 'https://github.com/Lanthanum89/arsenal-2025-26-analysis',
+    languages: ['Jupyter Notebook', 'Python', 'Astro'],
+    tools: ['pandas', 'NumPy', 'scikit-learn', 'SciPy', 'matplotlib', 'pytest', 'PWA', 'GitHub Actions'],
+    categories: ['Sport', 'Data & ML'],
+    pushedAt: '2026-12-11T07:11:47Z',
+    featured: true,
+  },
   {
     name: 'F1 2025 ML Champion Predictor',
     slug: 'f1-2025-ml-champion-predictor',
@@ -913,6 +927,42 @@ export const projects: Project[] = [
       next: 'Add merge sort and heap sort alongside the existing four algorithms.',
       hindsight: 'I\'d have designed the recorder-key approach from the start rather than the more obvious hard-coded line numbers, since the retrofit touched every algorithm implementation at once.',
     },
+  },
+  {
+    name: 'Closedown',
+    slug: 'closedown',
+    description:
+      'A cosy narrative game about the last winter of a regional teletext service, 1994. Read the night\'s faxes, choose which stories run and how to word them, draw a picture and send the page to air. Nights 1 and 2 are playable, with nights 3 to 7 written up.',
+    url: 'https://github.com/Lanthanum89/closedown',
+    languages: ['GDScript'],
+    tools: ['Godot', 'Dialogue Manager', 'Game Design'],
+    categories: ['Games'],
+    pushedAt: '2026-12-14T19:07:10Z',
+    inDevelopment: true,
+  },
+  {
+    name: 'Cozy Diorama',
+    slug: 'cozy-diorama',
+    description:
+      'A tiny, relaxing pixel-art diorama maker: no goals, no timers, just decorate a floating island. Every piece of art and sound is generated in code, with a 32 x 32 drawing tool for your own decorations and touch controls for Android tablets.',
+    url: 'https://github.com/Lanthanum89/cozy-diorama',
+    languages: ['GDScript'],
+    tools: ['Godot', 'Shaders', 'Android', 'Game Design'],
+    categories: ['Games'],
+    pushedAt: '2026-12-14T19:07:12Z',
+    inDevelopment: true,
+  },
+  {
+    name: 'Penalty Star',
+    slug: 'penalty-star',
+    description:
+      'A penalty game for young children. A target sweeps across the goal: tap to shoot where it is, and corners are harder to save. Tested and deployed to the web as a PWA on every push, with an Android build on demand.',
+    url: 'https://github.com/Lanthanum89/penalty-star',
+    languages: ['GDScript'],
+    tools: ['Godot', 'PWA', 'Android', 'GitHub Actions', 'Game Design'],
+    categories: ['Games', 'Sport'],
+    pushedAt: '2026-12-14T19:00:46Z',
+    inDevelopment: true,
   },
 ];
 
