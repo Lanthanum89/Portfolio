@@ -28,8 +28,8 @@ export interface Project {
   };
 }
 
-// Featured: a curated six, one strong project per area (data, web apps, games, algorithms,
-// desktop tooling, cross-platform), in the order they appear here.
+// Featured: a curated six, the most substantial project in each area (data, web apps, games,
+// algorithms, desktop tooling), in the order they appear here.
 // Everything is sourced from github.com/Lanthanum89.
 export const projects: Project[] = [
   {
@@ -98,6 +98,7 @@ export const projects: Project[] = [
     tools: ['Spotify API', 'PWA', 'OAuth PKCE', 'SVG'],
     categories: ['Tools & Apps'],
     pushedAt: '2026-07-26T18:51:29Z',
+    featured: true,
     story: {
       problem: 'I wanted to see my own listening stats whenever I felt like it, not once a year.',
       attempts: [
@@ -795,7 +796,6 @@ export const projects: Project[] = [
     tools: ['Cross-platform'],
     categories: ['Tools & Apps'],
     pushedAt: '2026-07-09T01:58:29Z',
-    featured: true,
     spotlight: true,
     story: {
       problem: 'A normal clock felt like a boring project. A clock you have to decode felt more interesting.',
