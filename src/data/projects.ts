@@ -632,28 +632,6 @@ export const projects: Project[] = [
     },
   },
   {
-    name: 'SoundTracks Desktop',
-    slug: 'spotify-stats',
-    description:
-      'The desktop version of the idea, before SoundTracks became the web app I actually use. A personal Python GUI showing my top artists, tracks, and genres over different time periods.',
-    url: 'https://github.com/Lanthanum89/spotify-stats',
-    languages: ['Python', 'PowerShell', 'Batchfile'],
-    tools: ['Spotify API', 'Tkinter'],
-    categories: ['Tools & Apps'],
-    pushedAt: '2026-07-09T02:00:57Z',
-    story: {
-      problem: 'Built before SoundTracks, when I wanted the same idea as a desktop app rather than a web one.',
-      attempts: [
-        'Built a Python GUI showing top artists, tracks, and genres.',
-        'Added different time periods so it wasn\'t just a single fixed snapshot.',
-      ],
-      challenge: 'Working with Spotify\'s OAuth flow inside a desktop app rather than a browser.',
-      tradeoffs: 'Chose Tkinter over a web stack for the desktop version, trading a more modern interface for something that didn\'t need a browser or a server.',
-      next: 'Superseded by the web version, SoundTracks, which is where the active work is now.',
-      hindsight: 'Looking back, I\'d have gone straight to a web app. The desktop version taught me the idea worked, but SoundTracks is where I\'d actually invest more effort now.',
-    },
-  },
-  {
     name: 'Calculator',
     slug: 'python-gui-calculator',
     description:
