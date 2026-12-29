@@ -17,6 +17,8 @@ export interface Project {
   inDevelopment?: boolean;
   /** Always sorts first within its category, ahead of more recently pushed projects. */
   spotlight?: boolean;
+  /** Always sorts last in its list, however recently it was pushed. */
+  lowKey?: boolean;
   /** Optional narrative shown behind a "the story" disclosure on the card. DRAFT copy, not yet fact-checked. */
   story?: {
     problem: string;
@@ -914,6 +916,17 @@ export const projects: Project[] = [
     tools: ['Chess', 'Algorithms', 'Web Workers', 'Vitest'],
     categories: ['Games'],
     pushedAt: '2026-12-12T13:10:30Z',
+    story: {
+      problem: 'Squishy Chess and Football Chess needed a computer opponent that feels human at the low levels and properly tricky at the top, not one that rivals Stockfish.',
+      attempts: [
+        'Wrote a 0x88 board with its own move generator, checked against published perft counts and against chess.js over random games.',
+        'Added alpha-beta search with iterative deepening, capture-first ordering, killer and history moves, quiescence search and check extensions.',
+        'Made the levels handicaps on one engine. Each sets a search depth, a time cap and a margin, and the engine picks at random among the moves within that margin of the best.',
+        'Wrapped it in a web worker client, so aborting a request restarts the worker and a stale search never delays the next move.',
+      ],
+      challenge: 'Making weak play look human. The low levels make human-sized slips instead of random nonsense, and every level still takes a mate in one.',
+      tradeoffs: 'It ships as TypeScript source, installed from GitHub and pinned to a tag. That trades a published package for a change here never breaking an app unexpectedly.',
+    },
   },
   {
     name: 'BusMate',
@@ -925,6 +938,16 @@ export const projects: Project[] = [
     tools: ['React', 'Vite', 'PWA'],
     categories: ['Tools & Apps'],
     pushedAt: '2026-09-06T23:26:01Z',
+    story: {
+      problem: 'A quick way to check live departures for the handful of Reading Buses stops I actually use.',
+      attempts: [
+        'Built it as a standalone PWA: pick Home or Town, tap a stop, and it opens that stop\'s live departures page on the operator\'s site.',
+        'Colour-coded the stops by route, then swapped the swatch and stop code for a coloured bus icon on full-colour cards.',
+        'Added iOS home-screen support and app shortcuts.',
+        'Tried a live map of the current position, then replaced it with a greeting and clock panel.',
+      ],
+      tradeoffs: 'Each stop is just a link built from its ATCO code, the one printed on the stop\'s sign. That means no API keys, backend or tracking, at the cost of leaving the app to see the times.',
+    },
   },
   {
     name: 'Useless Enterprise App',
@@ -936,6 +959,15 @@ export const projects: Project[] = [
     tools: ['React', 'Tailwind CSS', 'DEV Challenge'],
     categories: ['Tools & Apps'],
     pushedAt: '2026-09-07T06:10:59Z',
+    story: {
+      problem: 'Every bad internal system, distilled into one app for the DEV April Fools Challenge. It looks like real enterprise software and is entirely designed to waste your time.',
+      attempts: [
+        'Built a full corporate workflow in React with forms, approvals, dashboards and system feedback, all in frontend state with no backend and no persistence.',
+        'Made the Save button run away when you try to click it, and had the form introduce new mandatory fields after you submit.',
+        'Added an approval step that needs an "Approval Readiness Reference Code" that never existed, and a status panel that cycles through corporate nonsense.',
+      ],
+      challenge: 'Making it look dangerously close to something you\'d be forced to use at work.',
+    },
   },
   {
     name: 'CGM Glance',
@@ -946,7 +978,8 @@ export const projects: Project[] = [
     languages: ['Kotlin'],
     tools: ['Android', 'Jetpack Compose', 'Coroutines', 'Nightscout', 'GitHub Actions'],
     categories: ['Tools & Apps'],
-    pushedAt: '2026-12-29T13:42:51Z',
+    pushedAt: '2026-12-29T14:21:06Z',
+    lowKey: true,
   },
   {
     name: 'Ghost in the House',
@@ -958,6 +991,19 @@ export const projects: Project[] = [
     tools: ['React', 'Vite', 'Tailwind CSS', 'Ollama', 'Vitest'],
     categories: ['Tools & Apps'],
     pushedAt: '2026-10-28T18:14:41Z',
+    story: {
+      problem: 'Small local models write flat prose when you hand them a wall of sensor data and ask them to find the story. They do much better when the finding has already been done.',
+      attempts: [
+        'Made a fake Home Assistant night with four planted anomalies, and a scorer in plain code that picks the strangest events and gives a stated reason for each.',
+        'Added a streaming Ollama client and a prompt that gives the model only a short timeline in plain English, with no scores and no rule names.',
+        'Redesigned the page twice, from a dark editorial front page to a surveyor\'s plan of the house. Each time the story names a moment, the floor plan and the chart of the night move to it.',
+        'Added a recorded story that plays straight away, so nothing needs installing to see it, and a live mode that checks Ollama is there before you press anything.',
+        'Kept three kinds of claim apart on the page and labelled them: what the sensors recorded, what the project\'s rules assume, and what the model wrote.',
+      ],
+      challenge: 'Being honest about evidence. A sensor recording nothing is not proof that nobody moved, so the page says what the record cannot tell you as well as what it can.',
+      tradeoffs: 'The model never sees raw logs and never decides what is spooky. Deterministic code does the choosing, and the model only narrates.',
+      next: 'Real Home Assistant history in place of the bundled night. The adapter for it is a stub, and untested.',
+    },
   },
   {
     name: 'Closedown',
@@ -989,7 +1035,7 @@ export const projects: Project[] = [
     name: 'Cozy Diorama',
     slug: 'cozy-diorama',
     description:
-      'A tiny, relaxing pixel-art diorama maker: no goals, no timers, just decorate a floating island. Every piece of art and sound is generated in code, with a 32 x 32 drawing tool for your own decorations and touch controls for Android tablets.',
+      'A tiny, relaxing pixel-art diorama maker: no goals, no timers, just decorate a floating island. Every piece of art and sound is generated in code. Draw your own 32 x 32 decorations, name them and let them hop, float, glow or wander, and the island plays a tune. Touch controls for Android tablets, with a web build ready to upload.',
     url: 'https://github.com/Lanthanum89/cozy-diorama',
     languages: ['GDScript'],
     tools: ['Godot', 'Shaders', 'Android', 'Game Design'],
@@ -1003,17 +1049,21 @@ export const projects: Project[] = [
         'Restyled it as anime geek-girl pixel art with a pixelate shader, building every decoration and every sound in code rather than from asset files.',
         'Added a 32 x 32 drawing tool so players can make their own decorations, plus full keyboard and touch controls.',
         'Fixed drag-erase taking two layers at once from a small wobble inside one cell: mouse and touch drags now act once per cell entered.',
+        'Let drawings do things: they can hop, float, glow and wander, be named and renamed, and each has an instrument in the tune the island plays.',
+        'Moved to Godot\'s Compatibility renderer and reworked the pixel effect and lighting there, so the web, desktop and Android builds look the same.',
+        'Made the drawing editor easier to use by touch after a playtest, with three brush sizes and a plainer canvas.',
+        'Added a Web export that offers photos as downloads, a credits screen with the licence notices, and a headless test that GitHub runs.',
       ],
       challenge: 'Making one game work with a mouse, a keyboard and a tablet. Right-drag and Q / E have no touch equivalent, so the Android build swaps in swipe-to-turn, a two-finger twist and on-screen Eraser and Turn buttons.',
       tradeoffs: 'Chose to generate all the art and sound in code over drawing assets, trading some visual detail for a game where a new decoration is a few lines in one file.',
-      next: 'A web build for itch.io, which means moving to Godot\'s Compatibility renderer and offering photos and drawings as downloads, since browser storage hides them from players.',
+      next: 'Build the web version, test it on a real tablet and upload it to itch.io. Then retune the times of day and check the frame rate on the tablet.',
     },
   },
   {
     name: 'Penalty Star',
     slug: 'penalty-star',
     description:
-      'A penalty game for young children. A target sweeps across the goal: tap to shoot where it is, and corners are harder to save. Tested and deployed to the web as a PWA on every push, with an Android build on demand.',
+      'A penalty game for young children. A target sweeps across the goal: tap to shoot where it is, and corners are harder to save. Easy, Medium and Hard levels, and a tapping hand shows whenever a tap would do something. Tested and deployed to the web as a PWA on every push, with an Android build on demand.',
     url: 'https://lanthanum89.github.io/penalty-star/',
     languages: ['GDScript'],
     tools: ['Godot', 'PWA', 'Android', 'GitHub Actions', 'Game Design'],
@@ -1028,9 +1078,12 @@ export const projects: Project[] = [
         'Rebuilt it again as a Godot 4.7 project, with a GitHub Actions workflow that runs the tests and deploys the web build to GitHub Pages on every push.',
         'Added mascot characters from my T1D Football Academy project and a more realistic stadium.',
         'Spotted that after each goal or save the hint stayed blank until the next tap, so a young player could sit waiting. It now says "Tap for the next shot!", and the self-test checks it.',
+        'Added Easy, Medium and Hard levels. Holding a level button changes the level, while a short tap plays again.',
+        'Added a tapping hand that shows whenever a tap would do something, and tests for save streaks, the end score and damaged settings, run on every pull request.',
       ],
       challenge: 'Keeping it readable for very young players on any screen: the ball and hint have to stay visible on squarer tablet screens, and there should never be a moment where nothing says what to do next.',
       tradeoffs: 'Build the Android APK only when asked rather than on every push, keeping CI quick. A debug keystore stays in the repo so new APKs install over old ones, with a separate private key needed before any store release.',
+      next: 'Make saves and post hits easier to tell apart, with a burst at the point of contact and a distinct sound for each.',
     },
   },
   {
@@ -1044,6 +1097,7 @@ export const projects: Project[] = [
     categories: ['Games'],
     pushedAt: '2026-10-13T11:47:30Z',
     inDevelopment: true,
+    lowKey: true,
   },
 ];
 

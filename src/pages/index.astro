@@ -7,10 +7,14 @@ import { projects, categoryOrder } from '../data/projects';
 const featured = projects.filter((project) => project.featured && !project.inDevelopment);
 const inDevelopment = projects
   .filter((project) => project.inDevelopment)
-  .sort((a, b) => new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime());
+  .sort((a, b) => {
+    if (Boolean(a.lowKey) !== Boolean(b.lowKey)) return a.lowKey ? 1 : -1;
+    return new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime();
+  });
 const more = projects
   .filter((project) => !project.featured && !project.inDevelopment)
   .sort((a, b) => {
+    if (Boolean(a.lowKey) !== Boolean(b.lowKey)) return a.lowKey ? 1 : -1;
     if (Boolean(a.spotlight) !== Boolean(b.spotlight)) return a.spotlight ? -1 : 1;
     return new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime();
   });
