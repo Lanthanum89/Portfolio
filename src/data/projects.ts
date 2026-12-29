@@ -905,6 +905,39 @@ export const projects: Project[] = [
     },
   },
   {
+    name: 'Chess Engine',
+    slug: 'chess-engine',
+    description:
+      'A small chess engine for kids\' games, shared by Squishy Chess and Football Chess. Alpha-beta search with iterative deepening and quiescence search, checked against published perft counts. Each difficulty level is a handicap on the same engine, so the low levels make human-sized slips instead of random moves.',
+    url: 'https://github.com/Lanthanum89/chess-engine',
+    languages: ['TypeScript'],
+    tools: ['Chess', 'Algorithms', 'Web Workers', 'Vitest'],
+    categories: ['Games'],
+    pushedAt: '2026-12-12T13:10:30Z',
+  },
+  {
+    name: 'BusMate',
+    slug: 'busmate',
+    description:
+      'A simple PWA for checking live departures at my favourite Reading Buses stops. Pick Home or Town, tap a stop, and it opens that stop\'s live departures page. No accounts, API keys, backend or tracking, with light and dark mode.',
+    url: 'https://lanthanum89.github.io/BusMate/',
+    languages: ['TypeScript', 'CSS', 'HTML', 'JavaScript'],
+    tools: ['React', 'Vite', 'PWA'],
+    categories: ['Tools & Apps'],
+    pushedAt: '2026-09-06T23:26:01Z',
+  },
+  {
+    name: 'Useless Enterprise App',
+    slug: 'useless-enterprise-app',
+    description:
+      'My DEV April Fools Challenge entry: a "Business Request Alignment Interface" that looks like something you\'d be forced to use at work and achieves nothing. The Save button runs away, new mandatory fields appear after you submit, and the progress bar confidently tracks nothing.',
+    url: 'https://github.com/Lanthanum89/useless-enterprise-app',
+    languages: ['JavaScript'],
+    tools: ['React', 'Tailwind CSS', 'DEV Challenge'],
+    categories: ['Tools & Apps'],
+    pushedAt: '2026-09-07T06:10:59Z',
+  },
+  {
     name: 'CGM Glance',
     slug: 'cgm-glance',
     description:
