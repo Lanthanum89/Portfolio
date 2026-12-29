@@ -41,7 +41,7 @@ export const projects: Project[] = [
     languages: ['Jupyter Notebook', 'Python', 'Astro'],
     tools: ['pandas', 'NumPy', 'scikit-learn', 'SciPy', 'matplotlib', 'pytest', 'PWA', 'GitHub Actions'],
     categories: ['Sport', 'Data & ML'],
-    pushedAt: '2026-12-11T07:11:47Z',
+    pushedAt: '2026-12-29T07:12:02Z',
     featured: true,
   },
   {
@@ -905,15 +905,37 @@ export const projects: Project[] = [
     },
   },
   {
+    name: 'CGM Glance',
+    slug: 'cgm-glance',
+    description:
+      'An Android app that shows continuous glucose monitor readings from a Nocturne (Nightscout-compatible) share link: a main screen, a home screen widget and the reading in the status bar. It is a display and a nudge only, not a medical device, and never a basis for treatment decisions.',
+    url: 'https://github.com/Lanthanum89/cgm-glance',
+    languages: ['Kotlin'],
+    tools: ['Android', 'Jetpack Compose', 'Coroutines', 'Nightscout', 'GitHub Actions'],
+    categories: ['Tools & Apps'],
+    pushedAt: '2026-12-29T13:42:51Z',
+  },
+  {
+    name: 'Ghost in the House',
+    slug: 'ghost-in-the-machine',
+    description:
+      'A night of smart home sensor events goes in, and a short ghost story comes out, written by an open-weight model running on your own machine. Plain code picks the strangest events and the model only narrates them, beside a floor plan and a chart of the night. Built for the Hacktoberfest Open-Source AI Challenge.',
+    url: 'https://lanthanum89.github.io/Ghost-in-the-Machine/',
+    languages: ['TypeScript', 'CSS', 'JavaScript', 'HTML'],
+    tools: ['React', 'Vite', 'Tailwind CSS', 'Ollama', 'Vitest'],
+    categories: ['Tools & Apps'],
+    pushedAt: '2026-10-28T18:14:41Z',
+  },
+  {
     name: 'Closedown',
     slug: 'closedown',
     description:
-      'A cosy narrative game about the last winter of a regional teletext service, 1994. Read the night\'s faxes, choose which stories run and how to word them, draw a picture and send the page to air. Nights 1 and 2 are playable, with nights 3 to 7 written up.',
+      'A cosy narrative game about the last winter of a regional teletext service, 1994. Read the night\'s faxes, choose which stories run and how to word them, draw a picture and send the page to air. Nights 1 to 3 are playable, with nights 4 to 7 written up.',
     url: 'https://github.com/Lanthanum89/closedown',
     languages: ['GDScript'],
     tools: ['Godot', 'Dialogue Manager', 'Game Design'],
     categories: ['Games'],
-    pushedAt: '2026-12-14T19:07:10Z',
+    pushedAt: '2026-12-19T15:18:33Z',
     inDevelopment: true,
     story: {
       problem: 'A narrative game where every choice is an editorial one: three faxes a night, room for two stories on a single teletext page, and the people behind them remember how you treated them.',
@@ -923,10 +945,11 @@ export const projects: Project[] = [
         'Replaced a 0 to 5 warmth score with three standings per person (close, civil, quiet), the only thing a later night needs to know about the nights before it.',
         'Wrote a headless story test that plays every choice on nights 1 and 2, 2,352 mornings, and checks each one reads in full and every story fits on the page.',
         'Switched to the Bedstead teletext font, and moved the nights to real 1994 dates after spotting that SAT 12 DEC was actually a Monday.',
+        'Added night 3, a week later, where what each person sends depends on how they stand with the night desk after night 2. It has its own test, and a third test plays whole runs of nights 1 to 3 through the game\'s own screens, including closing the game and carrying on from the save.',
       ],
       challenge: 'Keeping a branching story honest. Every combination of stories, wordings and pictures has to produce a morning that reads in full and fits the page\'s short lines, so the test plays all of them rather than a sample.',
       tradeoffs: 'Chose three coarse standings over a numeric warmth score, trading nuance for state small enough that each night can be written and tested on its own.',
-      next: 'Nights 3 to 7, already written up as a storyline, then real writing in place of the placeholder text and a web build for itch.io.',
+      next: 'Nights 4 to 7, already written up as a storyline, then real writing in place of the placeholder text on nights 1 and 2, and a web build for itch.io.',
     },
   },
   {
@@ -938,7 +961,7 @@ export const projects: Project[] = [
     languages: ['GDScript'],
     tools: ['Godot', 'Shaders', 'Android', 'Game Design'],
     categories: ['Games'],
-    pushedAt: '2026-12-14T19:07:12Z',
+    pushedAt: '2026-12-28T22:30:08Z',
     inDevelopment: true,
     story: {
       problem: 'Most games ask you to win something. This one is just for pottering: nothing to complete, nothing to lose, and a whole island to decorate however you like.',
@@ -962,7 +985,7 @@ export const projects: Project[] = [
     languages: ['GDScript'],
     tools: ['Godot', 'PWA', 'Android', 'GitHub Actions', 'Game Design'],
     categories: ['Games', 'Sport'],
-    pushedAt: '2026-12-14T19:00:46Z',
+    pushedAt: '2026-12-19T17:00:20Z',
     inDevelopment: true,
     story: {
       problem: 'A penalty game young children can actually play: one tap to shoot, no fiddly aiming, and corners harder to save than the middle.',
@@ -976,6 +999,18 @@ export const projects: Project[] = [
       challenge: 'Keeping it readable for very young players on any screen: the ball and hint have to stay visible on squarer tablet screens, and there should never be a moment where nothing says what to do next.',
       tradeoffs: 'Build the Android APK only when asked rather than on every push, keeping CI quick. A debug keystore stays in the repo so new APKs install over old ones, with a separate private key needed before any store release.',
     },
+  },
+  {
+    name: 'T1D Football Academy',
+    slug: 't1d-football-academy',
+    description:
+      'An installable football-themed learning app for young children living with type 1 diabetes. Four short activities build confidence around noticing body signals and telling a trusted adult. It is deliberately not a glucose tracker, insulin calculator or medical decision tool.',
+    url: 'https://lanthanum89.github.io/t1d-football-academy/',
+    languages: ['TypeScript', 'CSS', 'HTML', 'JavaScript'],
+    tools: ['React', 'Vite', 'PWA', 'Vitest', 'Accessibility'],
+    categories: ['Games'],
+    pushedAt: '2026-10-13T11:47:30Z',
+    inDevelopment: true,
   },
 ];
 
