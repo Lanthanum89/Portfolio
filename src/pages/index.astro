@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import LanguageChart from '../components/LanguageChart.astro';
 import { projects, categoryOrder } from '../data/projects';
 const featured = projects.filter((project) => project.featured && !project.inDevelopment);
 const inDevelopment = projects
@@ -36,6 +37,7 @@ const slugifyCategory = (category: string): string =>
 
 const outlineLinks = [
   { href: '#about', label: 'about' },
+  { href: '#languages', label: 'languages' },
   { href: '#projects', label: 'featured projects' },
   { href: '#in-development', label: 'in development' },
   { href: '#all-projects', label: 'browse by tool' },
@@ -150,6 +152,13 @@ const outlineLinks = [
           <button type="button" class="tech-pill" data-filter-tag={tech}>{tech}</button>
         ))}
       </div>
+    </section>
+
+    <section id="languages" class="wrapper section">
+      <p class="eyebrow mono">languages</p>
+      <h2>What I build with</h2>
+      <p class="section__hint">Pick a language to see which repos it's in.</p>
+      <LanguageChart />
     </section>
 
     <section id="projects" class="wrapper section" data-reveal>

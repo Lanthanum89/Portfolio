@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Mondays, to refresh the language chart
+    - cron: '17 5 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -29,6 +32,13 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # If this fails, the build falls back to the committed src/data/languages.json
+      - name: Count languages
+        run: node scripts/count-languages.mjs
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Build
         run: npm run build

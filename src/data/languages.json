@@ -1,0 +1,469 @@
+{
+  "updated": "2026-12-30",
+  "repoCount": 56,
+  "languages": [
+    {
+      "name": "TypeScript",
+      "lines": 20198,
+      "mainIn": 14,
+      "repos": [
+        {
+          "name": "Sound-Stars",
+          "lines": 3816,
+          "main": true
+        },
+        {
+          "name": "429-Too-Many-Tabs",
+          "lines": 3664,
+          "main": true
+        },
+        {
+          "name": "Ghost-in-the-Machine",
+          "lines": 2991,
+          "main": true
+        },
+        {
+          "name": "Portfolio",
+          "lines": 1811,
+          "main": true
+        },
+        {
+          "name": "squishy-chess",
+          "lines": 1136,
+          "main": true
+        },
+        {
+          "name": "football-chess",
+          "lines": 1133,
+          "main": true
+        },
+        {
+          "name": "ThinkStation",
+          "lines": 1086,
+          "main": true
+        },
+        {
+          "name": "chess-engine",
+          "lines": 971,
+          "main": true
+        },
+        {
+          "name": "dobble-algorithm",
+          "lines": 856,
+          "main": true
+        },
+        {
+          "name": "t1d-football-academy",
+          "lines": 773,
+          "main": true
+        },
+        {
+          "name": "sort-grid",
+          "lines": 683,
+          "main": true
+        },
+        {
+          "name": "TFL-route-planner",
+          "lines": 435,
+          "main": false
+        },
+        {
+          "name": "dev.to-weekend-doggos",
+          "lines": 347,
+          "main": true
+        },
+        {
+          "name": "darts-calculator",
+          "lines": 278,
+          "main": true
+        },
+        {
+          "name": "BusMate",
+          "lines": 218,
+          "main": true
+        }
+      ]
+    },
+    {
+      "name": "Python",
+      "lines": 15624,
+      "mainIn": 20,
+      "repos": [
+        {
+          "name": "arsenal-2025-26-analysis",
+          "lines": 2181,
+          "main": true
+        },
+        {
+          "name": "F1-2025-ML-Champion-Predictor",
+          "lines": 2045,
+          "main": true
+        },
+        {
+          "name": "instagram-analytics",
+          "lines": 1588,
+          "main": true
+        },
+        {
+          "name": "Video-Gaming-Hub_API",
+          "lines": 1111,
+          "main": true
+        },
+        {
+          "name": "PythonTidbits",
+          "lines": 1023,
+          "main": true
+        },
+        {
+          "name": "Data-Science-Group-Project-Weather-Delays",
+          "lines": 838,
+          "main": true
+        },
+        {
+          "name": "f1-lap-time-analyser",
+          "lines": 818,
+          "main": true
+        },
+        {
+          "name": "bohemian-rhapsody",
+          "lines": 754,
+          "main": true
+        },
+        {
+          "name": "Premier-League-2003-2004-Data-Analysis",
+          "lines": 670,
+          "main": true
+        },
+        {
+          "name": "fpl-analyser",
+          "lines": 612,
+          "main": true
+        },
+        {
+          "name": "TFL-route-planner",
+          "lines": 513,
+          "main": true
+        },
+        {
+          "name": "word-cloud",
+          "lines": 466,
+          "main": true
+        },
+        {
+          "name": "ML-predicting-gamer-behaviour",
+          "lines": 440,
+          "main": true
+        },
+        {
+          "name": "emerald-city",
+          "lines": 407,
+          "main": true
+        },
+        {
+          "name": "get-repos",
+          "lines": 400,
+          "main": true
+        },
+        {
+          "name": "Snake",
+          "lines": 295,
+          "main": false
+        },
+        {
+          "name": "f1-analysis",
+          "lines": 289,
+          "main": true
+        },
+        {
+          "name": "Python_GUI-Calculator",
+          "lines": 264,
+          "main": true
+        },
+        {
+          "name": "darts-calculator",
+          "lines": 260,
+          "main": false
+        },
+        {
+          "name": "github-notion-sync-files",
+          "lines": 227,
+          "main": true
+        },
+        {
+          "name": "cozy-diorama",
+          "lines": 223,
+          "main": false
+        },
+        {
+          "name": "christmas-tree",
+          "lines": 128,
+          "main": true
+        },
+        {
+          "name": "Console_Cocktails",
+          "lines": 72,
+          "main": true
+        }
+      ]
+    },
+    {
+      "name": "JavaScript",
+      "lines": 13597,
+      "mainIn": 12,
+      "repos": [
+        {
+          "name": "spotify-stats-app",
+          "lines": 4900,
+          "main": true
+        },
+        {
+          "name": "turbo-tackle",
+          "lines": 1090,
+          "main": true
+        },
+        {
+          "name": "Swim-Progression-App",
+          "lines": 1050,
+          "main": true
+        },
+        {
+          "name": "The-Little-Garden-Arcade",
+          "lines": 922,
+          "main": true
+        },
+        {
+          "name": "binary-clock",
+          "lines": 896,
+          "main": true
+        },
+        {
+          "name": "squish-pop",
+          "lines": 762,
+          "main": true
+        },
+        {
+          "name": "javascript-grocery-store",
+          "lines": 579,
+          "main": true
+        },
+        {
+          "name": "football-chess",
+          "lines": 557,
+          "main": false
+        },
+        {
+          "name": "squishy-chess",
+          "lines": 557,
+          "main": false
+        },
+        {
+          "name": "the-Bindicator",
+          "lines": 448,
+          "main": true
+        },
+        {
+          "name": "Snake",
+          "lines": 426,
+          "main": true
+        },
+        {
+          "name": "earth-day-dev-submission",
+          "lines": 365,
+          "main": true
+        },
+        {
+          "name": "useless-enterprise-app",
+          "lines": 333,
+          "main": true
+        },
+        {
+          "name": "Sound-Stars",
+          "lines": 314,
+          "main": false
+        },
+        {
+          "name": "darts-calculator",
+          "lines": 118,
+          "main": false
+        },
+        {
+          "name": "Ghost-in-the-Machine",
+          "lines": 73,
+          "main": false
+        },
+        {
+          "name": "arsenal-2025-26-analysis",
+          "lines": 65,
+          "main": false
+        },
+        {
+          "name": "429-Too-Many-Tabs",
+          "lines": 62,
+          "main": false
+        },
+        {
+          "name": "dev.to-Frontend-Challenge-Comfort-Food-Edition",
+          "lines": 26,
+          "main": true
+        },
+        {
+          "name": "t1d-football-academy",
+          "lines": 24,
+          "main": false
+        },
+        {
+          "name": "BusMate",
+          "lines": 19,
+          "main": false
+        },
+        {
+          "name": "Portfolio",
+          "lines": 5,
+          "main": false
+        },
+        {
+          "name": "BudgetTrackerWebApp",
+          "lines": 3,
+          "main": false
+        },
+        {
+          "name": "GamingBacklogWebApp",
+          "lines": 3,
+          "main": false
+        }
+      ]
+    },
+    {
+      "name": "GDScript",
+      "lines": 6244,
+      "mainIn": 3,
+      "repos": [
+        {
+          "name": "cozy-diorama",
+          "lines": 2979,
+          "main": true
+        },
+        {
+          "name": "closedown",
+          "lines": 1900,
+          "main": true
+        },
+        {
+          "name": "penalty-star",
+          "lines": 1365,
+          "main": true
+        }
+      ]
+    },
+    {
+      "name": "Kotlin",
+      "lines": 5178,
+      "mainIn": 2,
+      "repos": [
+        {
+          "name": "cgm-glance",
+          "lines": 3087,
+          "main": true
+        },
+        {
+          "name": "kickoff-glance",
+          "lines": 1865,
+          "main": true
+        },
+        {
+          "name": "binary-clock",
+          "lines": 226,
+          "main": false
+        }
+      ]
+    },
+    {
+      "name": "Astro",
+      "lines": 2037,
+      "mainIn": 0,
+      "repos": [
+        {
+          "name": "Portfolio",
+          "lines": 1595,
+          "main": false
+        },
+        {
+          "name": "arsenal-2025-26-analysis",
+          "lines": 442,
+          "main": false
+        }
+      ]
+    },
+    {
+      "name": "C#",
+      "lines": 1252,
+      "mainIn": 4,
+      "repos": [
+        {
+          "name": "GamingBacklogWebApp",
+          "lines": 513,
+          "main": true
+        },
+        {
+          "name": "Claude-Status-Traffic-Lights",
+          "lines": 481,
+          "main": true
+        },
+        {
+          "name": "BudgetTrackerApp",
+          "lines": 115,
+          "main": true
+        },
+        {
+          "name": "BudgetTrackerWebApp",
+          "lines": 115,
+          "main": true
+        },
+        {
+          "name": "binary-clock",
+          "lines": 28,
+          "main": false
+        }
+      ]
+    },
+    {
+      "name": "PowerShell",
+      "lines": 876,
+      "mainIn": 0,
+      "repos": [
+        {
+          "name": "binary-clock",
+          "lines": 695,
+          "main": false
+        },
+        {
+          "name": "Claude-Status-Traffic-Lights",
+          "lines": 144,
+          "main": false
+        },
+        {
+          "name": "arsenal-2025-26-analysis",
+          "lines": 37,
+          "main": false
+        }
+      ]
+    },
+    {
+      "name": "SQL",
+      "lines": 289,
+      "mainIn": 1,
+      "repos": [
+        {
+          "name": "Video-Gaming-Hub_DB",
+          "lines": 240,
+          "main": true
+        },
+        {
+          "name": "Video-Gaming-Hub_API",
+          "lines": 49,
+          "main": false
+        }
+      ]
+    }
+  ]
+}

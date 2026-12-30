@@ -1,0 +1,191 @@
+---
+import data from '../data/languages.json';
+
+const { languages, repoCount, updated } = data;
+const max = languages[0].lines;
+const format = (value: number): string => value.toLocaleString('en-GB');
+const updatedLabel = new Date(updated).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<div class="lang-chart" data-lang-chart data-languages={JSON.stringify(languages)}>
+  <div class="lang-chart__modes mono" role="group" aria-label="Measure languages by">
+    <button type="button" data-lang-mode="lines" aria-pressed="true">lines of code</button>
+    <button type="button" data-lang-mode="mainIn" aria-pressed="false">main language in</button>
+  </div>
+
+  <div class="lang-chart__layout">
+    <ul class="lang-chart__bars">
+      {languages.map((language, index) => (
+        <li data-lang-row={language.name}>
+          <button type="button" class="lang-chart__row mono" aria-pressed={index === 0 ? 'true' : 'false'}>
+            <span>{language.name}</span>
+            <span class="lang-chart__track" aria-hidden="true">
+              <span
+                class="lang-chart__bar"
+                data-lang-bar
+                style={`width: ${Math.max(1, (language.lines / max) * 100).toFixed(1)}%`}
+              />
+            </span>
+            <span class="lang-chart__value" data-lang-value>{format(language.lines)}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <div class="lang-chart__detail">
+      <p class="mono lang-chart__summary" data-lang-summary aria-live="polite" aria-atomic="true"></p>
+      <ul class="lang-chart__repos mono" data-lang-repos></ul>
+    </div>
+  </div>
+
+  <p class="lang-chart__note">
+    Non-blank lines across {repoCount} public repos, excluding third-party and generated code.
+    Updated {updatedLabel}.
+  </p>
+</div>
+
+<script>
+  import { initLanguageChart } from '../scripts/language-chart';
+  initLanguageChart();
+</script>
+
+<style>
+  .lang-chart {
+    margin-top: 1.25rem;
+  }
+
+  .lang-chart__modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .lang-chart__modes button {
+    font: inherit;
+    font-size: 0.8rem;
+    min-height: 2.25rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-alt);
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  .lang-chart__modes button[aria-pressed='true'] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .lang-chart__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .lang-chart__bars,
+  .lang-chart__repos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lang-chart__bars {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lang-chart__row {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) 4rem;
+    gap: 0.6rem;
+    align-items: center;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.6rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .lang-chart__row:hover,
+  .lang-chart__row[aria-pressed='true'] {
+    background: var(--color-bg-alt);
+  }
+
+  .lang-chart__track {
+    display: block;
+  }
+
+  .lang-chart__bar {
+    display: block;
+    height: 1.1rem;
+    border-radius: 0 4px 4px 0;
+    background: var(--color-accent);
+    transition: width 0.35s ease;
+  }
+
+  .lang-chart__row[aria-pressed='true'] .lang-chart__bar {
+    background: var(--color-pink);
+  }
+
+  .lang-chart__value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lang-chart__detail {
+    padding: 1rem 1.1rem;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .lang-chart__summary {
+    margin: 0 0 0.6rem;
+  }
+
+  .lang-chart__repos :global(li) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.3rem 0;
+    color: var(--color-text-muted);
+  }
+
+  .lang-chart__repos :global(a) {
+    color: var(--color-string);
+    overflow-wrap: anywhere;
+  }
+
+  .lang-chart__note {
+    margin: 1rem 0 0;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 48rem) {
+    .lang-chart__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lang-chart__bar {
+      transition: none;
+    }
+  }
+</style>
