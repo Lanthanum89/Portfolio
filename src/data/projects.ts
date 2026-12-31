@@ -983,6 +983,18 @@ export const projects: Project[] = [
     lowKey: true,
   },
   {
+    name: 'Kick-off Glance',
+    slug: 'kickoff-glance',
+    description:
+      'A football-themed Android app that lets a young child check their own blood sugar. It reads the same share link as CGM Glance and shows it as one picture and one short sentence, with a home screen widget and the words read aloud. It is a display only, not a medical device, and never a basis for treatment decisions.',
+    url: 'https://github.com/Lanthanum89/kickoff-glance',
+    languages: ['Kotlin'],
+    tools: ['Android', 'Jetpack Compose', 'Coroutines', 'Nightscout', 'GitHub Actions'],
+    categories: ['Tools & Apps'],
+    pushedAt: '2026-12-31T22:08:08Z',
+    lowKey: true,
+  },
+  {
     name: 'Ghost in the House',
     slug: 'ghost-in-the-machine',
     description:
