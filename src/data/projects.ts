@@ -4,7 +4,8 @@ export interface Project {
   name: string;
   slug: string;
   description: string;
-  url: string;
+  /** Left out for a private repo: the card then has no link and says the repo is private. */
+  url?: string;
   /** All languages GitHub reports for the repo, ordered by share of code. */
   languages: string[];
   tools: string[];
@@ -1087,6 +1088,17 @@ export const projects: Project[] = [
     },
   },
   {
+    name: 'Game Ledger',
+    slug: 'game-ledger',
+    description:
+      'A local-first Steam library and playtime dashboard. A collector saves the library and a playtime snapshot to SQLite on each sync, a small API reads it, and a React overview shows games owned, games played, hours played and the ten most-played games. The Steam API key stays on the server.',
+    languages: ['TypeScript', 'CSS'],
+    tools: ['React', 'Vite', 'TanStack Query', 'SQLite', 'Drizzle ORM', 'Vitest', 'GitHub Actions'],
+    categories: ['Tools & Apps'],
+    pushedAt: '2026-12-31T10:55:00Z',
+    inDevelopment: true,
+  },
+  {
     name: 'T1D Football Academy',
     slug: 't1d-football-academy',
     description:
@@ -1096,7 +1108,6 @@ export const projects: Project[] = [
     tools: ['React', 'Vite', 'PWA', 'Vitest', 'Accessibility'],
     categories: ['Games'],
     pushedAt: '2026-10-13T11:47:30Z',
-    inDevelopment: true,
     lowKey: true,
   },
 ];
