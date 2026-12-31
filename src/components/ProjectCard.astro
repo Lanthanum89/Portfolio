@@ -43,18 +43,26 @@ const Tag = filterable ? 'button' : 'span';
   </div>
 
   <div class="card__body">
-    <a class="card__link" href={project.url} target="_blank" rel="noreferrer">
-      <h3>
-        {project.name}
-        <span class="card__arrow" aria-hidden="true">↗</span>
-      </h3>
-      <p>{project.description}</p>
-    </a>
+    {project.url ? (
+      <a class="card__link" href={project.url} target="_blank" rel="noreferrer">
+        <h3>
+          {project.name}
+          <span class="card__arrow" aria-hidden="true">↗</span>
+        </h3>
+        <p>{project.description}</p>
+      </a>
+    ) : (
+      <div class="card__link">
+        <h3>{project.name}</h3>
+        <p>{project.description}</p>
+      </div>
+    )}
 
     <div class="card__meta">
       <div class="card__meta-row">
         {project.featured && <span class="badge badge--featured mono">★ featured</span>}
         {project.inDevelopment && <span class="badge badge--wip mono">in development</span>}
+        {!project.url && <span class="badge mono">private repo</span>}
         {project.languages.map((language, index) => (
           <Tag
             type={filterable ? 'button' : undefined}
@@ -188,7 +196,7 @@ const Tag = filterable ? 'button' : 'span';
     text-decoration: none;
   }
 
-  .card__link:hover h3 {
+  a.card__link:hover h3 {
     color: var(--color-accent-strong);
   }
 
